@@ -1,4 +1,5 @@
 # PHP
+```
 <--------Acquire User supplied input------>
 
 $_GET and $HTTP_GET_VARS //parameter submitted in query string Ex: $_GET['username']
@@ -80,5 +81,5 @@ var c = unserialize($input);
 <---------- Info function------------------->
 
 phpinfo()
-
+```
 
