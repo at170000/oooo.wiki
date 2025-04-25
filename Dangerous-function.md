@@ -11,40 +11,40 @@ $_SERVER['PHP_SELF'] //contains current executing page
 $_SESSION //store session value Ex: $_SESSION['username'] = $_POST['username']
 <---------Command Exection----------->
 
-exec - Returns last line of commands output
-passthru - Passes commands output directly to the browser
-system - Passes commands output directly to the browser and returns last line
-shell_exec - Returns commands output
-`` (backticks) - Same as shell_exec() but work in linux
-popen - Opens read or write pipe to process of a command
-proc_open - Similar to popen() but greater degree of control
-pcntl_exec - Executes a program
+* exec - Returns last line of commands output
+* passthru - Passes commands output directly to the browser
+* system - Passes commands output directly to the browser and returns last line
+* shell_exec - Returns commands output
+* `` (backticks) - Same as shell_exec() but work in linux
+* popen - Opens read or write pipe to process of a command
+* proc_open - Similar to popen() but greater degree of control
+* pcntl_exec - Executes a program
 <----------Code Execution------------------>
 
-eval()
-assert() - identical to eval()
-preg_replace('/.*/e',...) //e does an eval() on the match
-create_function()
-call_user_func()
-call_user_func_array()
+* eval()
+* assert() - identical to eval()
+* preg_replace('/.*/e',...) //e does an eval() on the match
+* create_function()
+* call_user_func()
+* call_user_func_array()
 EX: eval("echo " . $_REQUEST["user_name"] . ";");
 <-----------XSS------------->
 
-echo "Welcome " . $_GET['user_input'];
-<?= $_GET['user_input'] ?>
+* echo "Welcome " . $_GET['user_input'];
+* <?= $_GET['user_input'] ?>
 <-----------Directory Traversal & SSRF----->
 
-fopen() //Opens file or URL
-readfile() //Read a file
-file() // Reads entire file into an array
-fgets() //Read first line
-fpassthru() //Read from the current position in file - until EOF, and then write the result to the output buffer
-gzopen() //
-unlink() //delete a file
-file_get_contents() //Reads entire file into a string
-parse_ini_file()
-fwrite() //Write a open file
-fread() // Read a open file
+* fopen() //Opens file or URL
+* readfile() //Read a file
+* file() // Reads entire file into an array
+* fgets() //Read first line
+* fpassthru() //Read from the current position in file - until EOF, and then write the result to the output buffer
+* gzopen() //
+* unlink() //delete a file
+* file_get_contents() //Reads entire file into a string
+* parse_ini_file()
+* fwrite() //Write a open file
+* fread() // Read a open file
 Ex 1: $path = $_GET["file"];
 $file = fopen($path, "r");
 $line = fgets($file);
@@ -54,9 +54,9 @@ $line = fgets($file);
 move_uploaded_file()
 <-------------SQL Injection------------> Following function used to query database
 
-mysql_query //use in MySQL
-mssql_query //use in MsSQL
-pg_query //use in Postgress
+* mysql_query //use in MySQL
+* mssql_query //use in MsSQL
+* pg_query //use in Postgress
 Ex:
 $username = $_POST["username"];
 $password = $_POST["password"];
@@ -65,17 +65,17 @@ $result = mysql_query($sql, $link);
 
 <-----------LFI & RFI---------------------->
 
-include() //include remote/local PHP file into PHP file.
-include_once()
-require() //same as include but stop execution in case of error
-require_once()
+* include() //include remote/local PHP file into PHP file.
+* include_once()
+* require() //same as include but stop execution in case of error
+* require_once()
 EX: $user_prof = $_GET['user_profile'];
 $path = "./user/" . $user_prof;
 $file = require($path);
 <------------Serialize & Deserialize-------->
 
-serialize()
-unserialize()
+* serialize()
+* unserialize()
 Ex: $input = $_POST['data']; //a:3:{i:0;s:4:"Math";i:1;s:8:"Language";i:2;s:7:"Science";}
 var c = unserialize($input);
 <---------- Info function------------------->
